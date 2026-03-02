@@ -6,47 +6,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Premium Calculator</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <div class="calculator-container">
+    <div class="background-bubbles">
+        <div class="bubble b1"></div>
+        <div class="bubble b2"></div>
+        <div class="bubble b3"></div>
+    </div>
+
+    <div class="imran-name">Imran</div>
+
+    <div class="container">
+        <!-- Calculator -->
         <div class="calculator">
             <div class="display">
                 <div class="previous-operand" id="previous-operand"></div>
                 <div class="current-operand" id="current-operand">0</div>
             </div>
-            <div class="buttons">
-                <button class="btn operator" data-action="clear">AC</button>
-                <button class="btn operator" data-action="delete">DEL</button>
-                <button class="btn operator" data-action="percent">%</button>
-                <button class="btn operator highlight" data-action="divide">÷</button>
+            <div class="keypad">
+                <button class="btn fn" onclick="clearAll()">AC</button>
+                <button class="btn fn" onclick="deleteNumber()">DEL</button>
+                <button class="btn fn check-btn" onclick="toggleHistory()">CHECK</button>
+                <button class="btn operator" onclick="chooseOperation('÷')">÷</button>
 
-                <button class="btn number">7</button>
-                <button class="btn number">8</button>
-                <button class="btn number">9</button>
-                <button class="btn operator highlight" data-action="multiply">×</button>
+                <button class="btn" onclick="appendNumber('7')">7</button>
+                <button class="btn" onclick="appendNumber('8')">8</button>
+                <button class="btn" onclick="appendNumber('9')">9</button>
+                <button class="btn operator" onclick="chooseOperation('×')">×</button>
 
-                <button class="btn number">4</button>
-                <button class="btn number">5</button>
-                <button class="btn number">6</button>
-                <button class="btn operator highlight" data-action="subtract">−</button>
+                <button class="btn" onclick="appendNumber('4')">4</button>
+                <button class="btn" onclick="appendNumber('5')">5</button>
+                <button class="btn" onclick="appendNumber('6')">6</button>
+                <button class="btn operator" onclick="chooseOperation('−')">−</button>
 
-                <button class="btn number">1</button>
-                <button class="btn number">2</button>
-                <button class="btn number">3</button>
-                <button class="btn operator highlight" data-action="add">+</button>
+                <button class="btn" onclick="appendNumber('1')">1</button>
+                <button class="btn" onclick="appendNumber('2')">2</button>
+                <button class="btn" onclick="appendNumber('3')">3</button>
+                <button class="btn operator" onclick="chooseOperation('+')">+</button>
 
-                <button class="btn number zero">0</button>
-                <button class="btn number dot">.</button>
-                <button class="btn operator highlight equal" data-action="calculate">=</button>
+                <button class="btn fn" onclick="applyPercentage()">%</button>
+                <button class="btn" onclick="appendNumber('0')">0</button>
+                <button class="btn" onclick="appendNumber('.')">&bull;</button>
+                <button class="btn equals" onclick="compute()">=</button>
             </div>
         </div>
+
+        <!-- History Panel -->
+        <div class="history-panel" id="history-panel">
+            <div class="history-header">
+                <h2>Calculation History</h2>
+                <button class="close-history" onclick="toggleHistory()">&times;</button>
+            </div>
+            <div class="history-body" id="history-body">
+                <div class="empty-history">No history yet</div>
+            </div>
+            <button class="clear-history" onclick="clearHistory()">Clear History</button>
+        </div>
     </div>
-    <div class="brand-container">
-        <img src="imran.png" alt="Imran" class="imran-img">
-        <div class="brand-name">IMRAN</div>
-    </div>
+
     <script src="script.js"></script>
 </body>
 
